@@ -10,6 +10,9 @@ module.exports = (err, _req, res, _next) => {
   if (err.code === 11000) {
     return res.status(409).json({ message: "This book is already on your shelf" });
   }
+  if (err.name === "MongooseServerSelectionError" || err.name === "MongoServerSelectionError") {
+    return res.status(503).json({ message: "Can't connect to the database. Check MONGO_URI and Atlas Network Access." });
+  }
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({ message: "Invalid JSON body" });
   }
